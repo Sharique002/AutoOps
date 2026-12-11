@@ -52,6 +52,17 @@ docker-compose.override.yml
 .env
 .env.*
 !.env.example
+!nagios/.env.example
+*.pem
+*.key
+*.crt
+*.p12
+id_rsa*
+
+# Local Databases
+*.db
+*.sqlite
+*.sqlite3
 
 # IDE & OS Artifacts
 .idea/
