@@ -20,6 +20,7 @@ DOC_PAIRS=(
   "docs/report/testing_and_evaluation.md:web/public/docs/report/testing_and_evaluation.md"
   "docs/report/final_acceptance_matrix.md:web/public/docs/report/final_acceptance_matrix.md"
   "README.md:web/public/docs/README.md"
+  "HOW_TO_USE.md:web/public/docs/HOW_TO_USE.md"
   "docs/report/website-fix-baseline.md:web/public/docs/report/website-fix-baseline.md"
   "docs/report/website-implementation.md:web/public/docs/report/website-implementation.md"
 )
@@ -52,6 +53,15 @@ for pair in "${DOC_PAIRS[@]}"; do
   else
     WEB_BYTES=$(wc -c < "${WEB_PATH}" | tr -d ' ')
     echo "  [OK] Web public asset exists (${WEB_BYTES} bytes)"
+  fi
+
+  if [[ -f "${REPO_PATH}" && -f "${WEB_PATH}" ]]; then
+    if ! cmp -s "${REPO_PATH}" "${WEB_PATH}"; then
+      echo "  [FAIL] Content mismatch between ${REPO_PATH} and ${WEB_PATH}"
+      ERRORS=$((ERRORS + 1))
+    else
+      echo "  [OK] Content synchronized"
+    fi
   fi
 done
 
