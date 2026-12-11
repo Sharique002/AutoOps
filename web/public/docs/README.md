@@ -134,7 +134,8 @@ AutoOps/
 │   └── main.py                          # FastAPI microservice with /health and request logging
 ├── tests/
 │   ├── test_health.py                   # Pytest unit suite for HTTP endpoints & contracts
-│   └── test_ci_workflow.py              # Pytest suite for CI workflow schema & security
+│   ├── test_ci_workflow.py              # Pytest suite for CI workflow schema & security
+│   └── test_hygiene_and_docs.py         # Pytest suite for doc mirrors & secret hygiene
 ├── web/
 │   ├── index.html                       # HTML entry point & Google Fonts links
 │   ├── package.json                     # Frontend dependencies & Vite/TypeScript scripts
