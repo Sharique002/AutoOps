@@ -53,7 +53,7 @@ Click the links below to open each service:
 | Service | Browser Link | Default Login |
 | :--- | :--- | :--- |
 | **Web Dashboard** | [http://localhost:5173](http://localhost:5173) | *No login needed* |
-| **Nagios Observability** | [http://localhost:8080/nagios/](http://localhost:8080/nagios/) | **User:** `nagiosadmin`<br>**Pass:** `AutoOps_Rotated_2026_Secure!` |
+| **Nagios Observability** | [http://localhost:8080/nagios/](http://localhost:8080/nagios/) | **User:** `nagiosadmin`<br>**Pass:** *Set in local `.env` (`NAGIOSADMIN_PASS`)* |
 | **FastAPI Health API** | [http://127.0.0.1:5000/health](http://127.0.0.1:5000/health) | *JSON response* |
 
 ---
@@ -102,7 +102,7 @@ Open [http://localhost:8080/nagios/](http://localhost:8080/nagios/) in your brow
 
 1. **Log in:**
    - **Username:** `nagiosadmin`
-   - **Password:** `AutoOps_Rotated_2026_Secure!` *(stored in `.env`)*
+   - **Password:** Value configured as `NAGIOSADMIN_PASS` inside `.env` *(see `.env.example`)*
 2. **Check System Health:**
    - On the left sidebar menu, click **Services**.
    - You will see the 3 active health probes:
@@ -201,7 +201,7 @@ When you are done testing or working on AutoOps:
 
 ## 🎯 Summary
 - **Frontend Dashboard:** [http://localhost:5173](http://localhost:5173)
-- **Monitoring (Nagios):** [http://localhost:8080/nagios/](http://localhost:8080/nagios/) (`nagiosadmin` / `AutoOps_Rotated_2026_Secure!`)
+- **Monitoring (Nagios):** [http://localhost:8080/nagios/](http://localhost:8080/nagios/) (`nagiosadmin` / value of `NAGIOSADMIN_PASS` in `.env`)
 - **FastAPI Microservice:** `http://127.0.0.1:5000/health`
 - **Run Tests:** `make test`
 - **Start All:** `docker compose up -d && cd web && npm run dev`
